@@ -93,7 +93,7 @@ def validate(manifest: dict) -> None:
         require(isinstance(options, dict) and set(options) == option_keys and all(text(v, 256) for v in options.values()), "invalid interpreter options")
         if contribution["type"] == "host.module.v1":
             require(kind in {"capsule", "mailbox"} and options["host"] == kind, "invalid host module")
-            modules = {"capsule": {"temporary", "capture", "notes", "resources", "passwords"}, "mailbox": {"terminal", "chat", "inbox"}}
+            modules = {"capsule": {"temporary", "capture", "notes", "resources", "passwords"}, "mailbox": {"terminal", "chat", "inbox", "mail"}}
             require(options["module"] in modules[kind], "unknown host module")
             require(set(options["actions"].split(",")) <= {"open", "search"}, "unknown host action")
             require(set(options["filters"].split(",")) <= {"all", "text", "image", "video", "bullet", "richText", "reference", "document", "project", "skills", "login", "key", "other", "unread", "attention", "archived"}, "unknown host filter")

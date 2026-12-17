@@ -41,7 +41,7 @@ class PackageTests(unittest.TestCase):
 
     def test_platform_inventory_preserves_mobile_plugins(self):
         items = packages.manifests(packages.ROOT)
-        self.assertEqual(len([p for p in items if "macos" in p["platforms"]]), 22)
+        self.assertEqual(len([p for p in items if "macos" in p["platforms"]]), 23)
         self.assertEqual(len([p for p in items if p.get("platforms", {}).get("macos", {}).get("distribution") == "download"]), 8)
         for platform in ("ios", "android"):
             self.assertTrue({"builtin.ask", "builtin.poem", "builtin.art", "builtin.polisher"} <= {p["id"] for p in items if platform in p["platforms"]})
@@ -69,6 +69,12 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(item["contribution"]["options"]["module"], module)
             self.assertEqual(item["capabilities"], ["mailbox.navigate"])
             self.assertEqual(item["contribution"]["options"]["actions"], "open" if module == "terminal" else "open,search")
+
+    def test_macos_mail_module_is_navigation_only_and_not_on_linux(self):
+        item = {item["id"]: item for item in packages.manifests(packages.ROOT)}["builtin.mailbox.mail"]
+        self.assertEqual(set(item["platforms"]), {"macos"})
+        self.assertEqual(item["contribution"]["options"]["module"], "mail")
+        self.assertEqual(item["capabilities"], ["mailbox.navigate"])
 
     def test_reject_unsafe_source_paths_and_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -17,8 +17,7 @@
     }
   },
   "capabilities": [
-    "mailbox.navigate",
-    "network.client"
+    "mailbox.navigate"
   ],
   "contribution": {
     "type": "host.module.v1",

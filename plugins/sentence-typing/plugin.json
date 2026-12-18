@@ -1,0 +1,35 @@
+{
+  "id": "builtin.sentence-typing",
+  "nameZH": "整句盲打",
+  "nameEN": "Sentence typing",
+  "summaryZH": "整句盲打官方插件；整句连打拼音并逐字校对，预览在独立的 Rime 会话中完成，不写入学习词库。",
+  "summaryEN": "Sentence typing official plugin; type whole pinyin sentences and correct them syllable by syllable in a private Rime session that never trains the user dictionary.",
+  "schemaVersion": 2,
+  "version": "1.0.0",
+  "kind": "extension",
+  "sdkVersion": 1,
+  "minimumHostVersion": "1.2.0",
+  "runtime": "host-interpreted",
+  "platforms": {
+    "macos": {
+      "legacyID": "builtin.sentence-typing",
+      "distribution": "bundled"
+    }
+  },
+  "capabilities": [
+    "input.sentence"
+  ],
+  "contribution": {
+    "type": "input.sentence.v1",
+    "options": {
+      "schemas": "rime_ice,double_pinyin,double_pinyin_flypy",
+      "correction": "syllable"
+    }
+  },
+  "license": "Apache-2.0",
+  "maintainer": {
+    "name": "学术海",
+    "url": "https://pm.scholay.com"
+  },
+  "notice": "Copyright 2026 scholay. RIMES official plugin. Native imports retain LICENSES/MIT-legacy.txt where applicable."
+}

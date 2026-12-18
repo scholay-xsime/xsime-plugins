@@ -41,13 +41,25 @@ class PackageTests(unittest.TestCase):
 
     def test_platform_inventory_preserves_mobile_plugins(self):
         items = packages.manifests(packages.ROOT)
-        self.assertEqual(len([p for p in items if "macos" in p["platforms"]]), 22)
+        self.assertEqual(len([p for p in items if "macos" in p["platforms"]]), 23)
         self.assertEqual(len([p for p in items if p.get("platforms", {}).get("macos", {}).get("distribution") == "download"]), 8)
         for platform in ("ios", "android"):
             self.assertTrue({"builtin.ask", "builtin.poem", "builtin.art", "builtin.polisher"} <= {p["id"] for p in items if platform in p["platforms"]})
         chord = next(p for p in items if p["id"] == "builtin.fly-chord-learning")
         self.assertTrue({"macos", "ios", "android", "windows"} <= set(chord["platforms"]))
         self.assertIn("builtin.apple-translation", {p["id"] for p in items if "linux" in p["platforms"]})
+
+    def test_sentence_typing_is_a_macos_extension_without_engine_authority(self):
+        items = {item["id"]: item for item in packages.manifests(packages.ROOT)}
+        item = items["builtin.sentence-typing"]
+        self.assertEqual(item["kind"], "extension")
+        self.assertEqual(set(item["platforms"]), {"macos"})
+        self.assertEqual(item["capabilities"], ["input.sentence"])
+        self.assertEqual(item["contribution"]["type"], "input.sentence.v1")
+        broken = copy.deepcopy(item)
+        broken["capabilities"] = ["input.sentence", "buffer.write"]
+        with self.assertRaises(ValueError):
+            packages.validate(broken)
 
     def test_linux_capsule_modules_share_native_identity_and_filters(self):
         items = {item["id"]: item for item in packages.manifests(packages.ROOT)}

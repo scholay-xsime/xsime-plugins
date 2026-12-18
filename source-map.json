@@ -233,6 +233,20 @@
       ]
     },
     {
+      "source": "native/macos/SentenceTypingPlugin.swift",
+      "destination": "Sources/RimeBuffer/SentenceTypingPlugin.swift",
+      "plugins": [
+        "builtin.sentence-typing"
+      ]
+    },
+    {
+      "source": "native/macos/SentenceTypingSmoke.swift",
+      "destination": "Sources/RimeBuffer/SentenceTypingSmoke.swift",
+      "plugins": [
+        "builtin.sentence-typing"
+      ]
+    },
+    {
       "source": "native/macos/Mailbox/MailboxModules.swift",
       "destination": "Sources/RimeBuffer/Mailbox/MailboxModules.swift",
       "plugins": [

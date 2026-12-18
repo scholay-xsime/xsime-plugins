@@ -6,6 +6,7 @@ enum BuiltInPluginID {
     static let typingSpeed = "builtin.typing-speed"
     static let flyChordLearning = "builtin.fly-chord-learning"
     static let lexiconReview = "builtin.lexicon-review"
+    static let sentenceTyping = "builtin.sentence-typing"
     static let appleTranslation = "builtin.apple-translation"
     static let myPrompt = "builtin.my-prompt"
     static let remarkable = "builtin.remarkable"
@@ -33,6 +34,7 @@ enum BuiltInPlugins {
             TypingSpeedInternalPlugin(),
             FlyChordLearningInternalPlugin(),
             LexiconReviewInternalPlugin(),
+            SentenceTypingInternalPlugin(),
             AppleTranslationInternalPlugin(),
             StreamInputInternalPlugin(),
             BufferMusicInternalPlugin(),

@@ -61,7 +61,7 @@ class PackageTests(unittest.TestCase):
 
     def test_linux_mailbox_modules_keep_navigation_only_authority(self):
         items = {item["id"]: item for item in packages.manifests(packages.ROOT)}
-        for module in ("terminal", "chat", "inbox"):
+        for module in ("terminal", "chat", "inbox", "mail"):
             item = items["builtin.mailbox." + module]
             self.assertEqual(item["platforms"]["linux"]["distribution"], "bundled")
             self.assertEqual(item["platforms"]["linux"]["legacyID"], item["id"])
@@ -69,12 +69,6 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(item["contribution"]["options"]["module"], module)
             self.assertEqual(item["capabilities"], ["mailbox.navigate"])
             self.assertEqual(item["contribution"]["options"]["actions"], "open" if module == "terminal" else "open,search")
-
-    def test_macos_mail_module_is_navigation_only_and_not_on_linux(self):
-        item = {item["id"]: item for item in packages.manifests(packages.ROOT)}["builtin.mailbox.mail"]
-        self.assertEqual(set(item["platforms"]), {"macos"})
-        self.assertEqual(item["contribution"]["options"]["module"], "mail")
-        self.assertEqual(item["capabilities"], ["mailbox.navigate"])
 
     def test_reject_unsafe_source_paths_and_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:

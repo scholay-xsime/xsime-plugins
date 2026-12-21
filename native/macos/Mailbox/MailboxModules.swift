@@ -3,12 +3,12 @@ import AppKit
 /// Product-level modules share registration and navigation, not a transcript
 /// schema. In particular, a PTY is never persisted as a chatbot conversation.
 enum MailboxModuleID: String, CaseIterable, Codable {
-    case terminal, chat, inbox
+    case terminal, chat, inbox, mail
     var title: String {
-        switch self { case .terminal: return "终端"; case .chat: return "对话"; case .inbox: return "收件" }
+        switch self { case .terminal: return "终端"; case .chat: return "对话"; case .inbox: return "收件"; case .mail: return "邮箱" }
     }
     var symbol: String {
-        switch self { case .terminal: return "terminal"; case .chat: return "bubble.left"; case .inbox: return "tray" }
+        switch self { case .terminal: return "terminal"; case .chat: return "bubble.left"; case .inbox: return "tray"; case .mail: return "envelope" }
     }
     var pluginKey: PluginKey { PluginKey(domain: .builtIn, rawID: "builtin.mailbox.\(rawValue)") }
     var filters: [MailboxInboxFilter] {
@@ -77,7 +77,7 @@ enum MailboxWorkspaceRules {
     static func threads(_ threads: [MailboxThread], module: MailboxModuleID,
                         query: String, filter: MailboxInboxFilter) -> [MailboxThread] {
         threads.filter { thread in
-            guard module != .terminal,
+            guard module == .chat || module == .inbox,
                   thread.contentWorkspace == (module == .chat ? .chat : .inbox) else { return false }
             if filter == .archived {
                 guard thread.archivedAt != nil else { return false }

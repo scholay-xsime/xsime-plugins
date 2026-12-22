@@ -1143,7 +1143,7 @@ struct ExtensionPages::Impl {
               Wide(item.id == "builtin.apple-translation" ? "翻译" : item.name),
               {x + 12, y + 45, box.right - 10, y + 66}, fonts.title,
               p.text_primary, DT_SINGLELINE | DT_END_ELLIPSIS);
-        Label(dc, L"出品方 · RIMES 官方",
+        Label(dc, L"出品方 · XSIME 官方",
               {x + 12, y + 70, box.right - 10, y + 87}, fonts.family,
               p.text_muted, DT_SINGLELINE);
         if (!(item.installed && item.can_install))

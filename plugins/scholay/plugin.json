@@ -14,6 +14,10 @@
     "macos": {
       "legacyID": "builtin.scholay",
       "distribution": "download"
+    },
+    "linux": {
+      "legacyID": "builtin.scholay",
+      "distribution": "download"
     }
   },
   "capabilities": [

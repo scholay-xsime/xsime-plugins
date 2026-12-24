@@ -595,6 +595,22 @@
       ]
     },
     {
+      "source": "native/shared/latex/latex_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/latex_core.hpp",
+      "plugins": [
+        "builtin.latex",
+        "builtin.polisher"
+      ]
+    },
+    {
+      "source": "native/shared/latex/latex_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/latex_core.cpp",
+      "plugins": [
+        "builtin.latex",
+        "builtin.polisher"
+      ]
+    },
+    {
       "source": "native/shared-python/local_translation.py",
       "destination": "platforms/linux/translation/translation_core.py",
       "plugins": [

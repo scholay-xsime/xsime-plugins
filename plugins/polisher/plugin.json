@@ -15,6 +15,10 @@
       "legacyID": "builtin.polisher",
       "distribution": "download"
     },
+    "windows": {
+      "legacyID": "builtin.polisher",
+      "distribution": "bundled"
+    },
     "ios": {
       "legacyID": "ai.polish",
       "distribution": "download"

@@ -129,6 +129,10 @@ std::wstring Description(const std::string& id) {
     return L"在 Buffer 中实时翻译，支持本地翻译与 AI 连接器。";
   if (id == "builtin.codex-cli")
     return L"通过 Codex CLI 连接 Buffer 的 AI 功能。";
+  if (id == "builtin.claude-code-cli")
+    return L"通过 Claude Code 连接 Buffer 的 AI 功能。";
+  if (id == "builtin.polisher") return L"把文字改写得清楚、严谨，不改变原意。";
+  if (id == "builtin.latex") return L"把口头描述的公式写成 LaTeX。";
   if (id == "builtin.openai-compatible")
     return L"通过 OpenAI 兼容接口连接 Buffer 的 AI 功能。";
   if (id.ends_with("temporary")) return L"可开启剪贴板历史，收录文字、图片和文件；支持搜索、复制与收藏。";

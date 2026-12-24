@@ -15,6 +15,10 @@
       "legacyID": "builtin.claude-code-cli",
       "distribution": "download"
     },
+    "windows": {
+      "legacyID": "builtin.claude-code-cli",
+      "distribution": "bundled"
+    },
     "linux": {
       "legacyID": "builtin.claude-code-cli",
       "distribution": "download"

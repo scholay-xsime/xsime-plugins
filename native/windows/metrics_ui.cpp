@@ -138,6 +138,8 @@ std::wstring Description(const std::string& id) {
   if (id.ends_with("passwords")) return L"加密保存、四组物理并击验证、查看与复制；结构化字段和 TOTP 尚未实现。";
   if (id.ends_with("terminal")) return L"管理持续运行的终端会话。";
   if (id.ends_with("chat")) return L"独立 AI 对话与完整消息记录。";
+  if (id.ends_with("mailbox.mail"))
+    return L"用 IMAP 授权码收发 QQ、网易、新浪、Gmail 和阿里邮箱；授权码只保存在 Windows 凭据管理器。";
   return L"集中查看收件与消息内容。";
 }
 }  // namespace

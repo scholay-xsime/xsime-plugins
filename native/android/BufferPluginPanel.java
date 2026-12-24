@@ -22,8 +22,9 @@ final class BufferPluginPanel extends ScrollView {
     private final LinearLayout directions;
     private final KeyButton[] directionButtons=new KeyButton[3];
     private static final String[] DIRECTION_IDS={"auto","zh-en","en-zh"};
-    private String displayedPlugin;
-    private boolean rendered;
+    private final LinearLayout options;
+    private String displayedOptions;
+    private KeyboardTheme theme=KeyboardTheme.ALL[0];
 
     BufferPluginPanel(Context context,Listener listener) {
         super(context);
@@ -52,6 +53,7 @@ final class BufferPluginPanel extends ScrollView {
             value.setOnClickListener(view -> listener.onDirection(direction)); directionButtons[i]=value;
             LinearLayout.LayoutParams frame=new LinearLayout.LayoutParams(0,LayoutParams.MATCH_PARENT,1); frame.rightMargin=i==2?0:dp(4); directions.addView(value,frame);
         }
+        options=new LinearLayout(context); options.setOrientation(LinearLayout.VERTICAL); column.addView(options,new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT));
         LinearLayout actions=new LinearLayout(context); actions.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams actionRow=new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,dp(36));
         actionRow.topMargin=dp(8); column.addView(actions,actionRow);
@@ -69,6 +71,7 @@ final class BufferPluginPanel extends ScrollView {
         KeyboardTheme.Palette palette=theme.palette(getContext());
         setBackgroundColor(palette.background); title.setTextColor(palette.ink); notice.setTextColor(palette.ink);
         shortcuts.render(theme,pluginID,true); defaultBuffer.theme(theme); close.theme(theme);
+        this.theme=theme; options(pluginID);
         directions.setVisibility("translate".equals(pluginID)?VISIBLE:GONE);
         for(int i=0;i<directionButtons.length;i++) { directionButtons[i].theme(theme); directionButtons[i].setSelected(DIRECTION_IDS[i].equals(direction)); }
         {
@@ -77,10 +80,32 @@ final class BufferPluginPanel extends ScrollView {
             String name=preset==null?pluginName(pluginID):preset.name;
             notice.setText(name==null?"普通 Buffer 保留本次输入，确认发送后才进入输入框。"
                     :profile.remote(pluginID)?java.net.URI.create(profile.baseURL).getHost()+" · "+profile.model+"\n"+("translate".equals(pluginID)?"确认 Buffer 原文后自动发送给已配置的 AI；结果需手动发送。":"点执行后将本次 Buffer 原文发送给 AI；结果需确认发送。")
-                    :"translate".equals(pluginID)?"本机中英词典查译，未覆盖词保留原文。\n逐词查译不保证句子语法；输入后自动本机查词，结果需手动发送。":name+"使用 OpenAI 格式本机 Mock。\n无网络请求；在 RIMES 主应用的 AI 服务中配置联网 AI。画画仅生成提示词。");
-            displayedPlugin=pluginID;
-            rendered=true;
+                    :"translate".equals(pluginID)?"本机中英词典查译，未覆盖词保留原文。\n逐词查译不保证句子语法；输入后自动本机查词，结果需手动发送。":name+"需要 AI 服务。\n在犀术IME 的“AI 服务”里填写后即可使用。");
         }
+    }
+
+    /** The same choices as on the iPhone; every tap is kept at once. */
+    private void options(String pluginID) {
+        PluginOptions store=new PluginOptions(getContext()); boolean poem="poem".equals(pluginID),art="art".equals(pluginID); org.scholay.rimes.core.Poem.Options form=store.poem(); org.scholay.rimes.core.Poem.Library library=store.library(); org.scholay.rimes.core.TextArt grid=store.art();
+        String shown=theme.id+getResources().getConfiguration().uiMode+(poem?form.encode()+library.encode():art?grid.blocks+" "+grid.size:""); if(shown.equals(displayedOptions)) return; displayedOptions=shown; options.removeAllViews();
+        if(poem) {
+            LinearLayout modes=choices("模式"); for(int i=0;i<org.scholay.rimes.core.Poem.MODES.length;i++) { String mode=org.scholay.rimes.core.Poem.MODES[i]; choice(modes,org.scholay.rimes.core.Poem.MODE_TITLES[i],form.mode.equals(mode),() -> { form.mode=mode; store.poem(form); options(pluginID); }); }
+            LinearLayout lengths=choices("每句字数"); for(int i=0;i<org.scholay.rimes.core.Poem.LENGTHS.length;i++) { int length=org.scholay.rimes.core.Poem.LENGTHS[i]; choice(lengths,org.scholay.rimes.core.Poem.LENGTH_TITLES[i],form.length==length,() -> { form.length=length; store.poem(form); options(pluginID); }); }
+            LinearLayout patterns=choices("句式"); for(org.scholay.rimes.core.Poem.Pattern pattern:library.all()) choice(patterns,pattern.name,form.pattern.equals(pattern.id),() -> { form.pattern=pattern.id; store.poem(form); options(pluginID); });
+            if(!library.cards.isEmpty()) { LinearLayout cards=choices("词卡"); for(org.scholay.rimes.core.Poem.Card card:library.cards) choice(cards,card.name,form.cards.contains(card.id),() -> { if(!form.cards.remove(card.id)) form.cards.add(card.id); store.poem(form); options(pluginID); }); }
+        }
+        if(art) {
+            LinearLayout styles=choices("画法"); choice(styles,"彩色方块",grid.blocks,() -> { store.art(new org.scholay.rimes.core.TextArt(true,grid.size)); options(pluginID); }); choice(styles,"任意字符",!grid.blocks,() -> { store.art(new org.scholay.rimes.core.TextArt(false,grid.size)); options(pluginID); });
+            LinearLayout sizes=choices("画框"); for(int size:org.scholay.rimes.core.TextArt.SIZES) choice(sizes,size+" × "+size,grid.size==size,() -> { store.art(new org.scholay.rimes.core.TextArt(grid.blocks,size)); options(pluginID); });
+        }
+    }
+    private LinearLayout choices(String heading) {
+        TextView label=text(getContext(),12,false); label.setText(heading); label.setTextColor(theme.palette(getContext()).ink); label.setAlpha(0.7f); label.setPadding(0,dp(8),0,dp(4)); options.addView(label);
+        android.widget.HorizontalScrollView scroll=new android.widget.HorizontalScrollView(getContext()); scroll.setHorizontalScrollBarEnabled(false); LinearLayout line=new LinearLayout(getContext()); line.setTag(heading); scroll.addView(line,new ScrollView.LayoutParams(LayoutParams.WRAP_CONTENT,dp(34))); options.addView(scroll,new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,dp(34))); return line;
+    }
+    private void choice(LinearLayout line,String label,boolean selected,Runnable action) {
+        KeyButton value=new KeyButton(getContext()); value.setText(label); value.fontStyle(false,14,true); value.shortcut(true); value.setSelected(selected); value.setContentDescription(line.getTag()+"："+label); value.theme(theme); value.setPadding(dp(12),0,dp(12),0); value.setMinWidth(dp(48)); value.setGravity(Gravity.CENTER);
+        value.setOnClickListener(view -> action.run()); LinearLayout.LayoutParams frame=new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT,LayoutParams.MATCH_PARENT); frame.rightMargin=dp(6); line.addView(value,frame);
     }
 
     private static String pluginName(String id) {

@@ -32,7 +32,7 @@ Rime 引擎及其他组件仍遵守其各自的许可。引用接口、复制代
 
 适用于实际复用或修改官方插件代码的版本：
 
-> 本插件基于 [RIMES 官方插件](https://github.com/scholay-xsime/xsime-plugins)中的〈插件名称及来源链接〉修改开发，适用于 RIMES。RIMES 的中文输入能力基于 [Rime 输入法引擎](https://github.com/rime/librime)，核心维护者为[学术海](https://pm.scholay.com)。
+> 本插件基于 [XSIME 官方插件](https://github.com/scholay-xsime/xsime-plugins)中的〈插件名称及来源链接〉修改开发，适用于 RIMES。RIMES 的中文输入能力基于 [Rime 输入法引擎](https://github.com/rime/librime)，核心维护者为[学术海](https://pm.scholay.com)。
 >
 > 本版本由〈维护者公开署名及主页链接〉维护，主要修改包括〈修改摘要〉。适用的原版权、许可证和归属声明随插件保留。
 

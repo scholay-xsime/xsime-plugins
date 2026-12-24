@@ -33,7 +33,7 @@ final class BufferPluginPanel extends ScrollView {
         LinearLayout column=new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL); column.setPadding(dp(12),dp(12),dp(12),dp(12));
         addView(column,new ScrollView.LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT));
-        title=text(context,14,true); title.setText("Buffer 插件设置");
+        title=text(context,14,true); title.setText("缓冲区插件设置");
         column.addView(title,new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT));
         shortcuts=new PluginShortcutBar(context,KeyboardTheme.ALL[0],new PluginShortcutBar.Listener() {
             @Override public void onPluginTap(String id) { listener.onPlugin(id); }
@@ -57,12 +57,12 @@ final class BufferPluginPanel extends ScrollView {
         LinearLayout actions=new LinearLayout(context); actions.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams actionRow=new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,dp(36));
         actionRow.topMargin=dp(8); column.addView(actions,actionRow);
-        defaultBuffer=button(context,"普通 Buffer",KeyboardIcon.STACK_LAYERS);
-        defaultBuffer.setContentDescription("返回普通 Buffer"); defaultBuffer.setOnClickListener(view -> listener.onDefaultBuffer());
+        defaultBuffer=button(context,"普通缓冲区",KeyboardIcon.STACK_LAYERS);
+        defaultBuffer.setContentDescription("返回普通缓冲区"); defaultBuffer.setOnClickListener(view -> listener.onDefaultBuffer());
         LinearLayout.LayoutParams first=new LinearLayout.LayoutParams(0,LayoutParams.MATCH_PARENT,1);
         first.rightMargin=dp(6); actions.addView(defaultBuffer,first);
         close=button(context,"返回键盘",KeyboardIcon.KEYBOARD);
-        close.setContentDescription("关闭 Buffer 插件设置并返回键盘"); close.setOnClickListener(view -> listener.onClose());
+        close.setContentDescription("关闭缓冲区插件设置并返回键盘"); close.setOnClickListener(view -> listener.onClose());
         actions.addView(close,new LinearLayout.LayoutParams(0,LayoutParams.MATCH_PARENT,1));
         render(KeyboardTheme.ALL[0],null,"auto");
     }
@@ -78,8 +78,8 @@ final class BufferPluginPanel extends ScrollView {
             OpenAiSettings.Snapshot profile=new OpenAiSettings(getContext()).snapshot();
             AssistantSettings.Preset preset=new AssistantSettings(getContext()).snapshot().preset(pluginID);
             String name=preset==null?pluginName(pluginID):preset.name;
-            notice.setText(name==null?"普通 Buffer 保留本次输入，确认发送后才进入输入框。"
-                    :profile.remote(pluginID)?java.net.URI.create(profile.baseURL).getHost()+" · "+profile.model+"\n"+("translate".equals(pluginID)?"确认 Buffer 原文后自动发送给已配置的 AI；结果需手动发送。":"点执行后将本次 Buffer 原文发送给 AI；结果需确认发送。")
+            notice.setText(name==null?"普通缓冲区保留本次输入，确认发送后才进入输入框。"
+                    :profile.remote(pluginID)?java.net.URI.create(profile.baseURL).getHost()+" · "+profile.model+"\n"+("translate".equals(pluginID)?"确认缓冲区原文后自动发送给已配置的 AI；结果需手动发送。":"点执行后将本次缓冲区原文发送给 AI；结果需确认发送。")
                     :"translate".equals(pluginID)?"本机中英词典查译，未覆盖词保留原文。\n逐词查译不保证句子语法；输入后自动本机查词，结果需手动发送。":name+"需要 AI 服务。\n在犀术IME 的“AI 服务”里填写后即可使用。");
         }
     }

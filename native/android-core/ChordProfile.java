@@ -10,7 +10,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Immutable iOS built-in chord mappings, encoded into the existing Natural Code engine. */
+/**
+ * Immutable chord map. The built-in one is encoded for the Natural Code engine; a person's own map may
+ * also emit full Pinyin. Rules and limits are those of the shared Chord.swift, so files work on both.
+ */
 public final class ChordProfile {
     private static final String ALPHABET="abcdefghijklmnopqrstuvwxyz,.";
     private static final Set<String> SYLLABLES=Collections.unmodifiableSet(new HashSet<>(Arrays.asList(ChordData.SYLLABLES.split(","))));
@@ -38,10 +41,11 @@ public final class ChordProfile {
         public final String keys,output,input;
         public final boolean fragment;
         final int mask;
-        Entry(String keys,String output,boolean fragment) {
+        Entry(String keys,String output,boolean fragment,boolean fullPinyin,boolean everyBatch) {
             this.keys=keys; this.output=output; this.fragment=fragment; mask=mask(keys);
-            input=fragment?fragmentCode(output):syllableCode(output);
-            if(mask==0 || input==null) throw new IllegalArgumentException("Invalid bundled chord "+keys);
+            input=fullPinyin?output+(everyBatch || !fragment?"'":""):fragment?fragmentCode(output):syllableCode(output);
+            if(mask==0 || Integer.bitCount(mask)!=keys.length() || keys.length()<2) throw invalid("组合键“"+keys+"”不正确，须为两个以上不同的键。");
+            if(!output.matches("[a-z]{1,32}") || input==null) throw invalid("“"+keys+"”的输出“"+output+"”不是可用的拼音。");
         }
     }
     public static final class Resolution {
@@ -54,20 +58,36 @@ public final class ChordProfile {
         }
         @Override public int hashCode() { return java.util.Objects.hash(keys,preview,input); }
     }
-    public final String leftKeys=ChordData.LEFT,rightKeys=ChordData.RIGHT;
+    /** Identity shared with the iPhone; only this map has the directional slides. */
+    public static final String BUILT_IN="builtin.flyyao";
+    public static final int MAX_MAPPINGS=4096;
+    public final String id,name,leftKeys,rightKeys;
+    /** Full Pinyin input separates syllables itself; otherwise codes are Natural Code. */
+    public final boolean fullPinyin,everyBatch;
     public final List<Entry> entries;
-    public final int leftMask=mask(leftKeys),rightMask=mask(rightKeys),allMask=leftMask|rightMask;
+    public final int leftMask,rightMask,allMask;
     final int[] combinations;
     private final Map<Integer,Entry> mappings;
-    private static final class BuiltIn { static final ChordProfile VALUE=new ChordProfile(); }
+    private static final class BuiltIn { static final ChordProfile VALUE=new ChordProfile(BUILT_IN,"默认并击",ChordData.LEFT,ChordData.RIGHT,Arrays.asList(ChordData.MAPPINGS),false,false); }
     public static ChordProfile builtIn() { return BuiltIn.VALUE; }
-    private ChordProfile() {
+    /** Each mapping is {keys, output, "fragment" or "syllable"}. Refuses anything the gesture could not reach. */
+    public static ChordProfile custom(String id,String name,String left,String right,List<String[]> mappings,boolean fullPinyin,boolean everyBatch) {
+        if(BUILT_IN.equals(id) || id.isEmpty()) throw invalid("方案标识不正确。");
+        return new ChordProfile(id,name,left,right,mappings,fullPinyin,everyBatch);
+    }
+    private static IllegalArgumentException invalid(String message) { return new IllegalArgumentException(message); }
+    private ChordProfile(String id,String name,String leftKeys,String rightKeys,List<String[]> rows,boolean fullPinyin,boolean everyBatch) {
+        this.id=id; this.name=name; this.leftKeys=leftKeys; this.rightKeys=rightKeys; this.fullPinyin=fullPinyin; this.everyBatch=everyBatch;
+        leftMask=mask(leftKeys); rightMask=mask(rightKeys); allMask=leftMask|rightMask;
+        if(name.trim().isEmpty() || name.codePointCount(0,name.length())>80) throw invalid("方案名称须为 1–80 个字符。");
+        if(leftMask==0 || rightMask==0 || leftKeys.length()>15 || rightKeys.length()>15 || Integer.bitCount(allMask)!=leftKeys.length()+rightKeys.length()) throw invalid("左右手各须有 1–15 个不同的键，只能用 a–z、逗号和句号，且不能重复。");
+        if(rows.isEmpty() || rows.size()>MAX_MAPPINGS) throw invalid("方案须有 1–4096 条映射。");
         List<Entry> values=new ArrayList<>(); Map<Integer,Entry> indexed=new HashMap<>();
-        for(String[] row:ChordData.MAPPINGS) {
-            Entry entry=new Entry(row[0],row[1],row[2].equals("fragment"));
-            if(indexed.put(entry.mask,entry)!=null || (entry.mask&~allMask)!=0
-                    || Integer.bitCount(entry.mask&leftMask)>2 || Integer.bitCount(entry.mask&rightMask)>2)
-                throw new IllegalArgumentException("Invalid bundled chord "+entry.keys);
+        for(String[] row:rows) {
+            Entry entry=new Entry(row[0],row[1],row[2].equals("fragment"),fullPinyin,everyBatch);
+            if((entry.mask&~allMask)!=0 || Integer.bitCount(entry.mask&leftMask)>2 || Integer.bitCount(entry.mask&rightMask)>2)
+                throw invalid("“"+entry.keys+"”打不出来：每只手最多两个键，而且要在这只手的区域里。");
+            if(indexed.put(entry.mask,entry)!=null) throw invalid("“"+entry.keys+"”重复了。");
             values.add(entry);
         }
         entries=Collections.unmodifiableList(values); mappings=Collections.unmodifiableMap(indexed);
@@ -109,7 +129,8 @@ public final class ChordProfile {
         if(left==0 || right==0) return null;
         String a=fragment(left),b=fragment(right);
         if(a==null || b==null) return null;
-        String combined=a+b,code=syllableCode(combined);
+        String combined=a+b; if(!SYLLABLES.contains(combined)) return null;
+        String code=fullPinyin?combined+"'":syllableCode(combined);
         return code==null?null:new Resolution(canonical,combined,code);
     }
     public String handOutput(int keys) {

@@ -611,6 +611,62 @@
       ]
     },
     {
+      "source": "native/shared/stream-input/stream_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/stream_core.hpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/stream_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/stream_core.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/stream_session.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/stream_session.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/semantic_segments.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/semantic_segments.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/pinyin_hints.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/pinyin_hints.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/unicode_text.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/unicode_text.hpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/unicode_text.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/unicode_text.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/unicode_tables.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/unicode_tables.hpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
       "source": "native/shared-python/local_translation.py",
       "destination": "platforms/linux/translation/translation_core.py",
       "plugins": [

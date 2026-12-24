@@ -10,12 +10,15 @@ inline constexpr const char* kCodex = "builtin.codex-cli";
 inline constexpr const char* kClaude = "builtin.claude-code-cli";
 inline constexpr const char* kPolisher = "builtin.polisher";
 inline constexpr const char* kLatex = "builtin.latex";
+inline constexpr const char* kStream = "builtin.stream-input";
 inline constexpr const char* kTranslation = "builtin.apple-translation";
 inline constexpr const char* kChord = "builtin.fly-chord-learning";
 inline constexpr const char* kChordSchema = "my_combo";
 
 // One finished text from any connector, see plugin_core/latex_core.hpp.
 inline bool Academic(const std::string& id) { return id == kPolisher || id == kLatex; }
+// Plug-ins without an AI of their own: each keeps the connector it was given.
+inline bool ChoosesConnector(const std::string& id) { return Academic(id) || id == kStream; }
 
 // Native adapters belong to the plugin repository. The host validates package
 // identity, integrity and grants before invoking any adapter.
@@ -34,6 +37,7 @@ inline void Validate(const core::Json& package) {
       options == core::Json{{"channel", "codex-cli"}}) return;
   if (id == kClaude && type == "ai.channel.v1" &&
       options == core::Json{{"channel", "claude-code-cli"}}) return;
+  if (id == kStream && type == "stream.pinyin.v1" && options == core::Json{{"maxCandidates", "5"}}) return;
   if (id == kChord && type == "input.chord.v1" &&
       options == core::Json{{"schema", kChordSchema}, {"keymap", "Isaac2025"}}) return;
   if (id == kTranslation && type == "translation.v1" &&

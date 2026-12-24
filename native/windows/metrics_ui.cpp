@@ -133,6 +133,8 @@ std::wstring Description(const std::string& id) {
     return L"通过 Claude Code 连接 Buffer 的 AI 功能。";
   if (id == "builtin.polisher") return L"把文字改写得清楚、严谨，不改变原意。";
   if (id == "builtin.latex") return L"把口头描述的公式写成 LaTeX。";
+  if (id == "builtin.lexicon-review")
+    return L"按天回顾学到的词，删掉误学的词并可撤销；记录只保存在本机。";
   if (id == "builtin.stream-input") return L"连续输入全拼，不必选字，由 AI 给出整句。";
   if (id == "builtin.openai-compatible")
     return L"通过 OpenAI 兼容接口连接 Buffer 的 AI 功能。";
@@ -1510,6 +1512,8 @@ struct ExtensionPages::Impl {
         return;
       }
       if (action == 2) {
+        // Some plug-ins have a window of their own instead of a page.
+        if (p.enabled && cb.open_plugin && cb.open_plugin(p.id, hwnd, theme)) return;
         if (cb.navigate) {
           auto route =
               p.id == "builtin.typing-speed" ? ui::SettingsPage::kTyping

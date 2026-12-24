@@ -667,6 +667,27 @@
       ]
     },
     {
+      "source": "native/shared/lexicon-review/lexicon_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/lexicon_core.hpp",
+      "plugins": [
+        "builtin.lexicon-review"
+      ]
+    },
+    {
+      "source": "native/shared/lexicon-review/lexicon_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/lexicon_core.cpp",
+      "plugins": [
+        "builtin.lexicon-review"
+      ]
+    },
+    {
+      "source": "native/shared/lexicon-review/lexicon_unicode.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/lexicon_unicode.hpp",
+      "plugins": [
+        "builtin.lexicon-review"
+      ]
+    },
+    {
       "source": "native/shared-python/local_translation.py",
       "destination": "platforms/linux/translation/translation_core.py",
       "plugins": [

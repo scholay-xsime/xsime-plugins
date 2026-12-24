@@ -11,6 +11,7 @@ inline constexpr const char* kClaude = "builtin.claude-code-cli";
 inline constexpr const char* kPolisher = "builtin.polisher";
 inline constexpr const char* kLatex = "builtin.latex";
 inline constexpr const char* kStream = "builtin.stream-input";
+inline constexpr const char* kLexicon = "builtin.lexicon-review";
 inline constexpr const char* kTranslation = "builtin.apple-translation";
 inline constexpr const char* kChord = "builtin.fly-chord-learning";
 inline constexpr const char* kChordSchema = "my_combo";
@@ -38,6 +39,8 @@ inline void Validate(const core::Json& package) {
   if (id == kClaude && type == "ai.channel.v1" &&
       options == core::Json{{"channel", "claude-code-cli"}}) return;
   if (id == kStream && type == "stream.pinyin.v1" && options == core::Json{{"maxCandidates", "5"}}) return;
+  if (id == kLexicon && type == "lexicon.review.v1" &&
+      options == core::Json{{"dictionaries", "chinese,wubi86,english"}, {"storage", "local"}}) return;
   if (id == kChord && type == "input.chord.v1" &&
       options == core::Json{{"schema", kChordSchema}, {"keymap", "Isaac2025"}}) return;
   if (id == kTranslation && type == "translation.v1" &&

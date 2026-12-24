@@ -132,10 +132,10 @@ std::wstring Description(const std::string& id) {
   if (id == "builtin.openai-compatible")
     return L"通过 OpenAI 兼容接口连接 Buffer 的 AI 功能。";
   if (id.ends_with("temporary")) return L"可开启剪贴板历史，收录文字、图片和文件；支持搜索、复制与收藏。";
-  if (id.ends_with("capture")) return L"Alt+Shift+4 框选截图、左下角堆栈、图片复制与再次编辑。录屏、OCR、多图拼接尚未实现。";
+  if (id.ends_with("capture")) return L"Alt+Shift+4 框选截图，可标注、模糊、拼接、取字和贴图；也可以录屏。";
   if (id.ends_with("notes")) return L"在本机保存、编辑与查找笔记。";
-  if (id.ends_with("resources")) return L"保存和打开本机资源路径；文献引用排版尚未实现。";
-  if (id.ends_with("passwords")) return L"加密保存、四组物理并击验证、查看与复制；结构化字段和 TOTP 尚未实现。";
+  if (id.ends_with("resources")) return L"保存和打开本机资源路径，并按六种格式排出参考文献。";
+  if (id.ends_with("passwords")) return L"加密保存、四组物理并击验证、查看与复制，并显示动态验证码。";
   if (id.ends_with("terminal")) return L"管理持续运行的终端会话。";
   if (id.ends_with("chat")) return L"独立 AI 对话与完整消息记录。";
   if (id.ends_with("mailbox.mail"))

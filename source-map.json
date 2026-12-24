@@ -826,6 +826,76 @@
       "plugins": [
         "builtin.typing-speed"
       ]
+    },
+    {
+      "source": "native/shared/scholay/reference_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/reference_core.hpp",
+      "plugins": [
+        "builtin.scholay"
+      ]
+    },
+    {
+      "source": "native/shared/scholay/reference_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/reference_core.cpp",
+      "plugins": [
+        "builtin.scholay"
+      ]
+    },
+    {
+      "source": "native/shared/morse/morse_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/morse_core.hpp",
+      "plugins": [
+        "builtin.morse"
+      ]
+    },
+    {
+      "source": "native/shared/morse/morse_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/morse_core.cpp",
+      "plugins": [
+        "builtin.morse"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_core.hpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_core.cpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_synth.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_synth.hpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_synth.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_synth.cpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/macos/Resources/Music/Black_Pearl_4_LV2.sf2",
+      "destination": "platforms/windows/music/Black_Pearl_4_LV2.sf2",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/macos/Resources/Music/AVL-README.txt",
+      "destination": "platforms/windows/music/AVL-README.txt",
+      "plugins": [
+        "builtin.music"
+      ]
     }
   ]
 }

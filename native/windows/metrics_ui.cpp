@@ -133,6 +133,9 @@ std::wstring Description(const std::string& id) {
     return L"通过 Claude Code 连接 Buffer 的 AI 功能。";
   if (id == "builtin.polisher") return L"把文字改写得清楚、严谨，不改变原意。";
   if (id == "builtin.latex") return L"把口头描述的公式写成 LaTeX。";
+  if (id == "builtin.scholay") return L"检索学术论文，把一个观点改写成带夹注的正文与对应参考文献。";
+  if (id == "builtin.morse") return L"用空格键拍发摩斯电码：短按为点，长按为划，停顿即成字母。";
+  if (id == "builtin.music") return L"四弦贝斯排列的 40 键电音，配架子鼓、加花和两轨 Loop。";
   if (id == "builtin.lexicon-review")
     return L"按天回顾学到的词，删掉误学的词并可撤销；记录只保存在本机。";
   if (id == "builtin.stream-input") return L"连续输入全拼，不必选字，由 AI 给出整句。";

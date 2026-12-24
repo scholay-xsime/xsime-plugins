@@ -12,12 +12,18 @@ inline constexpr const char* kPolisher = "builtin.polisher";
 inline constexpr const char* kLatex = "builtin.latex";
 inline constexpr const char* kStream = "builtin.stream-input";
 inline constexpr const char* kLexicon = "builtin.lexicon-review";
+inline constexpr const char* kReference = "builtin.scholay";
+inline constexpr const char* kMorse = "builtin.morse";
+inline constexpr const char* kMusic = "builtin.music";
 inline constexpr const char* kTranslation = "builtin.apple-translation";
 inline constexpr const char* kChord = "builtin.fly-chord-learning";
 inline constexpr const char* kChordSchema = "my_combo";
 
 // One finished text from any connector, see plugin_core/latex_core.hpp.
-inline bool Academic(const std::string& id) { return id == kPolisher || id == kLatex; }
+inline bool Academic(const std::string& id) { return id == kPolisher || id == kLatex || id == kReference; }
+// Instruments: they take the keyboard in a window of their own and are never
+// what the Buffer writes with.
+inline bool Instrument(const std::string& id) { return id == kMorse || id == kMusic; }
 // Plug-ins without an AI of their own: each keeps the connector it was given.
 inline bool ChoosesConnector(const std::string& id) { return Academic(id) || id == kStream; }
 
@@ -27,7 +33,7 @@ inline void Validate(const core::Json& package) {
   const auto id = package.at("id").get<std::string>();
   const auto& contribution = package.at("contribution");
   const auto type = contribution.at("type").get<std::string>();
-  if (Academic(id) && type == "ai.prompt.v1") {
+  if (Academic(id) && id != kReference && type == "ai.prompt.v1") {
     const auto text = contribution.at("instructions").at("default").get<std::string>();
     if (!text.empty() && text.size() <= 16384) return;
   }
@@ -38,6 +44,9 @@ inline void Validate(const core::Json& package) {
       options == core::Json{{"channel", "codex-cli"}}) return;
   if (id == kClaude && type == "ai.channel.v1" &&
       options == core::Json{{"channel", "claude-code-cli"}}) return;
+  if (id == kReference && type == "reference.search.v1" && options == core::Json{{"citationStyle", "apa"}}) return;
+  if (id == kMorse && type == "morse.v1" && options == core::Json{{"alphabet", "international"}, {"key", "space"}}) return;
+  if (id == kMusic && type == "music.keyboard.v1" && options == core::Json{{"layout", "four-string-bass"}, {"tracks", "2"}}) return;
   if (id == kStream && type == "stream.pinyin.v1" && options == core::Json{{"maxCandidates", "5"}}) return;
   if (id == kLexicon && type == "lexicon.review.v1" &&
       options == core::Json{{"dictionaries", "chinese,wubi86,english"}, {"storage", "local"}}) return;
@@ -56,6 +65,8 @@ inline void Validate(const core::Json& package) {
 }
 inline std::string Instruction(const core::Json& package, const std::string& language) {
   Validate(package);
+  if (package.at("id") == kReference)  // both questions say themselves what to return
+    return "Follow the user's request exactly. Return only the JSON it asks for.";
   if (Academic(package.at("id").get<std::string>()))
     return package.at("contribution").at("instructions").at("default").get<std::string>() +
         "\nReturn exactly one JSON block: {\"blocks\":[{\"text\":\"result\",\"title\":null}]}.";

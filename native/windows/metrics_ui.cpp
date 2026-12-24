@@ -1357,7 +1357,7 @@ struct ExtensionPages::Impl {
       }
       Label(
           dc,
-          L"只记录 RIMES 输入路径的汇总。活跃时长按 10 "
+          L"只记录用本输入法输入的汇总。活跃时长按 10 "
           L"秒内的连续输入累计。\n按键分布和输入趋势可独立关闭，停用保留历史；"
           L"文章跟打不计入日常统计。",
           {0, static_cast<float>(total - 70), w, static_cast<float>(total - 8)},

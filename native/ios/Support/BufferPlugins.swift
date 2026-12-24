@@ -21,7 +21,7 @@ import RimesCore
         else { availability = LanguageAvailability() }
         switch await availability.status(from: source, to: target) {
         case .installed: return .ready
-        case .supported: return .unavailable(L("请先在 RIMES App 的“苹果翻译语言包”中下载这两种语言", "Download these languages in RIMES → Apple translation languages"))
+        case .supported: return .unavailable(L("请先在 \(ProductBrand.name) App 的“Apple 本地翻译语言包”中下载这两种语言", "Download these languages in \(ProductBrand.name) → Apple translation languages"))
         case .unsupported: return .unavailable(L("苹果翻译不支持此语言对", "Apple translation does not support this language pair"))
         @unknown default: return .unavailable(L("暂时无法使用此语言对", "This language pair is currently unavailable"))
         }
@@ -293,7 +293,7 @@ enum StatusSkin: String, Codable, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .apple: return L("苹果原生", "Apple native")
-        case .light: return L("光点", "Dot"); case .rhino: return L("RIMES 犀牛", "RIMES Rhino"); case .crab: return L("寄居蟹", "Hermit crab")
+        case .light: return L("光点", "Dot"); case .rhino: return L("犀牛", "Rhino"); case .crab: return L("寄居蟹", "Hermit crab")
         case .kitten: return L("小猫", "Kitten"); case .puppy: return L("小狗", "Puppy"); case .piglet: return L("小猪", "Piglet")
         case .dog: return L("狗狗", "Dog"); case .poodle: return L("贵宾犬", "Poodle"); case .pig: return L("猪", "Pig")
         case .rabbit: return L("兔子", "Rabbit"); case .notoCrab: return L("螃蟹", "Crab"); case .penguin: return L("企鹅", "Penguin")

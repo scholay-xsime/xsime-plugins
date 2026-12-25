@@ -70,6 +70,12 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(item["capabilities"], ["mailbox.navigate"])
             self.assertEqual(item["contribution"]["options"]["actions"], "open" if module == "terminal" else "open,search")
 
+    def test_music_is_the_same_download_on_linux_as_on_the_mac(self):
+        item = next(p for p in packages.manifests(packages.ROOT) if p["id"] == "builtin.music")
+        self.assertEqual(item["platforms"]["linux"], item["platforms"]["macos"])
+        self.assertEqual(item["capabilities"], ["audio.play"])
+        self.assertNotIn("AudioKit", item["summaryZH"])
+
     def test_reject_unsafe_source_paths_and_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

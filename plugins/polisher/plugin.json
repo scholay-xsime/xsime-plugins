@@ -26,6 +26,10 @@
     "android": {
       "legacyID": "polish",
       "distribution": "download"
+    },
+    "linux": {
+      "legacyID": "builtin.polisher",
+      "distribution": "download"
     }
   },
   "capabilities": [

@@ -15,6 +15,10 @@
       "legacyID": "builtin.scholay",
       "distribution": "download"
     },
+    "linux": {
+      "legacyID": "builtin.scholay",
+      "distribution": "download"
+    },
     "windows": {
       "legacyID": "builtin.scholay",
       "distribution": "bundled"

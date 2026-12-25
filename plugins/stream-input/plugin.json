@@ -15,6 +15,10 @@
       "legacyID": "builtin.stream-input",
       "distribution": "bundled"
     },
+    "linux": {
+      "legacyID": "builtin.stream-input",
+      "distribution": "bundled"
+    },
     "windows": {
       "legacyID": "builtin.stream-input",
       "distribution": "bundled"

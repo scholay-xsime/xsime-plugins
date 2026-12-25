@@ -26,7 +26,8 @@ int main() {
     Reject([&] { RequestBody("model", std::string(kWireLimit + 1, 'a'), "", kWireLimit + 1); });
     Reject([&] { Joined({std::string(kTextLimit, 'a'), "b"}, "\n\n"); });
     Check(LogicalBlocks("```json\n{\"blocks\":[{\"text\":\" a\\r\\nb \"}]}\n```")[0] == "a\nb", "native normalization differs");
-    Decoder plain; plain.Feed(Event("Plain fallback.") + "data: [DONE]\n\n"); plain.Finish();
+    Decoder plain; plain.Feed(Event("Plain ") + Event("fallback.") + "data: [DONE]\n\n"); plain.Finish();
+    Check(plain.Text() == "Plain fallback.", "received text differs");
     Check(plain.Preview() == "Plain fallback.", "plain text fallback lost");
     Reject([&] { Decoder d; d.Feed(Event("unfinished")); d.Finish(); });
     Reject([&] { Decoder d; d.Feed("data: {\"error\":{\"message\":\"private\"}}\n\n"); });

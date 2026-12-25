@@ -15,6 +15,10 @@
       "legacyID": "builtin.latex",
       "distribution": "download"
     },
+    "linux": {
+      "legacyID": "builtin.latex",
+      "distribution": "download"
+    },
     "windows": {
       "legacyID": "builtin.latex",
       "distribution": "bundled"

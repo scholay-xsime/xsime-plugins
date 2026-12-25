@@ -17,17 +17,24 @@ public final class ChordLayout {
         public boolean contains(float px,float py) { return px>=x && px<x+width && py>=y && py<y+height; }
     }
     private ChordLayout() {}
-    public static float height(float width,boolean split) { return 3*Math.max(1,(Math.min(width,480)-(split?12:0))/10-1); }
-    public static List<Key> keys(float width,boolean split) {
+    private static final String[] ROWS={"qwertyuiop","asdfghjkl","zxcvbnm,."};
+    /** Room for the longest row of either hand and the two utility keys. */
+    private static int columns(ChordProfile profile) {
+        int most=5; String[] hands={profile.leftKeys,profile.rightKeys};
+        for(int side=0;side<2;side++) for(int row=0;row<3;row++) { int count=side==1 && row>0?1:0; for(char key:ROWS[row].toCharArray()) if(hands[side].indexOf(key)>=0) count++; most=Math.max(most,count); }
+        return most;
+    }
+    public static float height(float width,boolean split) { return height(width,split,ChordProfile.builtIn()); }
+    public static float height(float width,boolean split,ChordProfile profile) { return 3*Math.max(1,(Math.min(width,480)-(split?12:0))/(2*columns(profile))-1); }
+    public static List<Key> keys(float width,boolean split) { return keys(width,split,ChordProfile.builtIn()); }
+    public static List<Key> keys(float width,boolean split,ChordProfile profile) {
         if(width<=0) throw new IllegalArgumentException("Keyboard width must be positive");
-        ChordProfile profile=ChordProfile.builtIn();
-        String[] rows={"qwertyuiop","asdfghjkl","zxcvbnm,."};
         String[] hands={profile.leftKeys,profile.rightKeys};
-        float gap=split?12:0,grid=Math.min(width,480),origin=(width-grid)/2,half=(grid-gap)/2,pitch=half/5,rowHeight=height(width,split)/3;
+        float gap=split?12:0,grid=Math.min(width,480),origin=(width-grid)/2,half=(grid-gap)/2,pitch=half/columns(profile),rowHeight=height(width,split,profile)/3;
         List<Key> result=new ArrayList<>();
         for(int side=0;side<2;side++) for(int row=0;row<3;row++) {
             int column=0;
-            for(char key:rows[row].toCharArray()) if(hands[side].indexOf(key)>=0) {
+            for(char key:ROWS[row].toCharArray()) if(hands[side].indexOf(key)>=0) {
                 result.add(new Key(Action.TEXT,String.valueOf(key),origin+side*(half+gap)+column*pitch+1,
                         row*rowHeight+0.5f,Math.max(1,pitch-2),Math.max(1,rowHeight-1))); column++;
             }

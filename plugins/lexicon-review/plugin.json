@@ -2,8 +2,8 @@
   "id": "builtin.lexicon-review",
   "nameZH": "词库学习",
   "nameEN": "Lexicon learning",
-  "summaryZH": "词库学习官方插件；学习词由 RIMES 宿主的 Rime 用户词典保存，回顾记录只存本机。",
-  "summaryEN": "Lexicon learning official plugin; learned words stay in the RIMES host's Rime user dictionaries and review records stay on this Mac.",
+  "summaryZH": "词库学习官方插件；学习词保存在 Rime 用户词典里，回顾记录只存本机。",
+  "summaryEN": "Lexicon learning official plugin; learned words stay in Rime's user dictionaries and review records stay on this computer.",
   "schemaVersion": 2,
   "version": "1.1.0",
   "kind": "extension",
@@ -12,6 +12,10 @@
   "runtime": "host-interpreted",
   "platforms": {
     "macos": {
+      "legacyID": "builtin.lexicon-review",
+      "distribution": "bundled"
+    },
+    "linux": {
       "legacyID": "builtin.lexicon-review",
       "distribution": "bundled"
     },

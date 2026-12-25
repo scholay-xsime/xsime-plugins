@@ -15,6 +15,10 @@
       "legacyID": "builtin.morse",
       "distribution": "download"
     },
+    "linux": {
+      "legacyID": "builtin.morse",
+      "distribution": "download"
+    },
     "windows": {
       "legacyID": "builtin.morse",
       "distribution": "bundled"

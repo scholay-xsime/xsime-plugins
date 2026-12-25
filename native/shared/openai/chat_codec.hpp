@@ -27,6 +27,8 @@ public:
     bool Done() const { return done_; }
     std::string Preview(std::string_view separator = {}) const;
     std::vector<std::string> Blocks() const { return LogicalBlocks(text_); }
+    // Everything received so far, for a plug-in with its own answer format.
+    const std::string& Text() const { return text_; }
 private:
     void Line();
     void Event();

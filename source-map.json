@@ -595,6 +595,99 @@
       ]
     },
     {
+      "source": "native/shared/latex/latex_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/latex_core.hpp",
+      "plugins": [
+        "builtin.latex",
+        "builtin.polisher"
+      ]
+    },
+    {
+      "source": "native/shared/latex/latex_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/latex_core.cpp",
+      "plugins": [
+        "builtin.latex",
+        "builtin.polisher"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/stream_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/stream_core.hpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/stream_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/stream_core.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/stream_session.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/stream_session.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/semantic_segments.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/semantic_segments.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/pinyin_hints.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/pinyin_hints.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/unicode_text.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/unicode_text.hpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/unicode_text.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/unicode_text.cpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/stream-input/unicode_tables.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/unicode_tables.hpp",
+      "plugins": [
+        "builtin.stream-input"
+      ]
+    },
+    {
+      "source": "native/shared/lexicon-review/lexicon_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/lexicon_core.hpp",
+      "plugins": [
+        "builtin.lexicon-review"
+      ]
+    },
+    {
+      "source": "native/shared/lexicon-review/lexicon_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/lexicon_core.cpp",
+      "plugins": [
+        "builtin.lexicon-review"
+      ]
+    },
+    {
+      "source": "native/shared/lexicon-review/lexicon_unicode.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/lexicon_unicode.hpp",
+      "plugins": [
+        "builtin.lexicon-review"
+      ]
+    },
+    {
       "source": "native/shared-python/local_translation.py",
       "destination": "platforms/linux/translation/translation_core.py",
       "plugins": [
@@ -732,6 +825,76 @@
       "destination": "Shared/TypingPractice/article_inventory.hpp",
       "plugins": [
         "builtin.typing-speed"
+      ]
+    },
+    {
+      "source": "native/shared/scholay/reference_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/reference_core.hpp",
+      "plugins": [
+        "builtin.scholay"
+      ]
+    },
+    {
+      "source": "native/shared/scholay/reference_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/reference_core.cpp",
+      "plugins": [
+        "builtin.scholay"
+      ]
+    },
+    {
+      "source": "native/shared/morse/morse_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/morse_core.hpp",
+      "plugins": [
+        "builtin.morse"
+      ]
+    },
+    {
+      "source": "native/shared/morse/morse_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/morse_core.cpp",
+      "plugins": [
+        "builtin.morse"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_core.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_core.hpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_core.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_core.cpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_synth.hpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_synth.hpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/shared/music/music_synth.cpp",
+      "destination": "platforms/windows/native/src/plugin_core/music_synth.cpp",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/macos/Resources/Music/Black_Pearl_4_LV2.sf2",
+      "destination": "platforms/windows/music/Black_Pearl_4_LV2.sf2",
+      "plugins": [
+        "builtin.music"
+      ]
+    },
+    {
+      "source": "native/macos/Resources/Music/AVL-README.txt",
+      "destination": "platforms/windows/music/AVL-README.txt",
+      "plugins": [
+        "builtin.music"
       ]
     }
   ]

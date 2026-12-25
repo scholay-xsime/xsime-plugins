@@ -5,7 +5,7 @@
   "summaryZH": "用空格键拍发摩斯电码：短按为点、长按为划，停顿即成字母，带侧音与解码提示音；上方显示映射槽、待组合槽与走纸线，下方输出英文。",
   "summaryEN": "Morse Code official plugin; user data remains owned by the RIMES host.",
   "schemaVersion": 2,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "buffer",
   "sdkVersion": 1,
   "minimumHostVersion": "1.1.0",
@@ -18,6 +18,10 @@
     "linux": {
       "legacyID": "builtin.morse",
       "distribution": "download"
+    },
+    "windows": {
+      "legacyID": "builtin.morse",
+      "distribution": "bundled"
     }
   },
   "capabilities": [

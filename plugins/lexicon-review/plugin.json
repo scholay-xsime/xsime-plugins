@@ -18,6 +18,10 @@
     "linux": {
       "legacyID": "builtin.lexicon-review",
       "distribution": "bundled"
+    },
+    "windows": {
+      "legacyID": "builtin.lexicon-review",
+      "distribution": "bundled"
     }
   },
   "capabilities": [

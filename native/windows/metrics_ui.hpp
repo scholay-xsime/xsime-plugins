@@ -15,6 +15,7 @@ struct ExtensionCallbacks {
   std::function<bool(const std::string&, const std::string&, std::string*)>
       manage;
   std::function<void(ui::SettingsPage)> navigate;
+  std::function<bool(const std::string&, HWND, ui::ThemeId)> open_plugin;
 };
 class ExtensionPages {
  public:

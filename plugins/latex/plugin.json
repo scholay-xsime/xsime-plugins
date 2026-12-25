@@ -5,7 +5,7 @@
   "summaryZH": "把公式图片或自然语言说明转换为可复制的 LaTeX 公式。",
   "summaryEN": "Convert a formula image or natural-language description into copyable LaTeX.",
   "schemaVersion": 2,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "kind": "buffer",
   "sdkVersion": 1,
   "minimumHostVersion": "1.1.0",
@@ -18,6 +18,10 @@
     "linux": {
       "legacyID": "builtin.latex",
       "distribution": "download"
+    },
+    "windows": {
+      "legacyID": "builtin.latex",
+      "distribution": "bundled"
     }
   },
   "capabilities": [

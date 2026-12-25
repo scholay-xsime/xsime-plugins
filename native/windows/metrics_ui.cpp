@@ -129,15 +129,27 @@ std::wstring Description(const std::string& id) {
     return L"在 Buffer 中实时翻译，支持本地翻译与 AI 连接器。";
   if (id == "builtin.codex-cli")
     return L"通过 Codex CLI 连接 Buffer 的 AI 功能。";
+  if (id == "builtin.claude-code-cli")
+    return L"通过 Claude Code 连接 Buffer 的 AI 功能。";
+  if (id == "builtin.polisher") return L"把文字改写得清楚、严谨，不改变原意。";
+  if (id == "builtin.latex") return L"把口头描述的公式写成 LaTeX。";
+  if (id == "builtin.scholay") return L"检索学术论文，把一个观点改写成带夹注的正文与对应参考文献。";
+  if (id == "builtin.morse") return L"用空格键拍发摩斯电码：短按为点，长按为划，停顿即成字母。";
+  if (id == "builtin.music") return L"四弦贝斯排列的 40 键电音，配架子鼓、加花和两轨 Loop。";
+  if (id == "builtin.lexicon-review")
+    return L"按天回顾学到的词，删掉误学的词并可撤销；记录只保存在本机。";
+  if (id == "builtin.stream-input") return L"连续输入全拼，不必选字，由 AI 给出整句。";
   if (id == "builtin.openai-compatible")
     return L"通过 OpenAI 兼容接口连接 Buffer 的 AI 功能。";
   if (id.ends_with("temporary")) return L"可开启剪贴板历史，收录文字、图片和文件；支持搜索、复制与收藏。";
-  if (id.ends_with("capture")) return L"Alt+Shift+4 框选截图、左下角堆栈、图片复制与再次编辑。录屏、OCR、多图拼接尚未实现。";
+  if (id.ends_with("capture")) return L"Alt+Shift+4 框选截图，可标注、模糊、拼接、取字和贴图；也可以录屏。";
   if (id.ends_with("notes")) return L"在本机保存、编辑与查找笔记。";
-  if (id.ends_with("resources")) return L"保存和打开本机资源路径；文献引用排版尚未实现。";
-  if (id.ends_with("passwords")) return L"加密保存、四组物理并击验证、查看与复制；结构化字段和 TOTP 尚未实现。";
+  if (id.ends_with("resources")) return L"保存和打开本机资源路径，并按六种格式排出参考文献。";
+  if (id.ends_with("passwords")) return L"加密保存、四组物理并击验证、查看与复制，并显示动态验证码。";
   if (id.ends_with("terminal")) return L"管理持续运行的终端会话。";
   if (id.ends_with("chat")) return L"独立 AI 对话与完整消息记录。";
+  if (id.ends_with("mailbox.mail"))
+    return L"用 IMAP 授权码收发 QQ、网易、新浪、Gmail 和阿里邮箱；授权码只保存在 Windows 凭据管理器。";
   return L"集中查看收件与消息内容。";
 }
 }  // namespace
@@ -1143,7 +1155,7 @@ struct ExtensionPages::Impl {
               Wide(item.id == "builtin.apple-translation" ? "翻译" : item.name),
               {x + 12, y + 45, box.right - 10, y + 66}, fonts.title,
               p.text_primary, DT_SINGLELINE | DT_END_ELLIPSIS);
-        Label(dc, L"出品方 · RIMES 官方",
+        Label(dc, L"出品方 · XSIME 官方",
               {x + 12, y + 70, box.right - 10, y + 87}, fonts.family,
               p.text_muted, DT_SINGLELINE);
         if (!(item.installed && item.can_install))
@@ -1355,7 +1367,7 @@ struct ExtensionPages::Impl {
       }
       Label(
           dc,
-          L"只记录 RIMES 输入路径的汇总。活跃时长按 10 "
+          L"只记录用本输入法输入的汇总。活跃时长按 10 "
           L"秒内的连续输入累计。\n按键分布和输入趋势可独立关闭，停用保留历史；"
           L"文章跟打不计入日常统计。",
           {0, static_cast<float>(total - 70), w, static_cast<float>(total - 8)},
@@ -1503,6 +1515,8 @@ struct ExtensionPages::Impl {
         return;
       }
       if (action == 2) {
+        // Some plug-ins have a window of their own instead of a page.
+        if (p.enabled && cb.open_plugin && cb.open_plugin(p.id, hwnd, theme)) return;
         if (cb.navigate) {
           auto route =
               p.id == "builtin.typing-speed" ? ui::SettingsPage::kTyping

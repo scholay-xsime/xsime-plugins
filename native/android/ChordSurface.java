@@ -26,8 +26,8 @@ final class ChordSurface extends ViewGroup {
         default boolean canRepeatDelete() { return true; }
     }
     private final Handler handler;
-    private final ChordProfile profile=ChordProfile.builtIn();
-    private final ChordGesture gesture=new ChordGesture(profile);
+    private ChordProfile profile=ChordProfile.builtIn();
+    private ChordGesture gesture=new ChordGesture(profile);
     private final Set<Integer> tracked=new HashSet<>();
     private final SparseArray<String> ordinary=new SparseArray<>();
     private List<ChordLayout.Key> frames;
@@ -45,10 +45,19 @@ final class ChordSurface extends ViewGroup {
     private float verticalScale=1;
     ChordSurface(Context context,Handler handler) {
         super(context); this.handler=handler; setLayoutDirection(LAYOUT_DIRECTION_LTR);
-        setMotionEventSplittingEnabled(false);
-        frames=ChordLayout.keys(400,false);
+        setMotionEventSplittingEnabled(false); build();
+    }
+    ChordProfile profile() { return profile; }
+    float height(float width,boolean split) { return ChordLayout.height(width,split,profile); }
+    /** Another map may have other keys, so its buttons are made anew. Hosts reattach to the utility buttons. */
+    void profile(ChordProfile value) {
+        if(profile==value) return;
+        cancel(); profile=value; gesture=new ChordGesture(value); visualRevision=previewRevision=-1; removeAllViews(); build(); requestLayout();
+    }
+    private void build() {
+        frames=ChordLayout.keys(400,split,profile);
         for(ChordLayout.Key key:frames) {
-            KeyButton button=new KeyButton(context); button.classic(true); button.appearance(key.action!=ChordLayout.Action.TEXT,true,false);
+            KeyButton button=new KeyButton(getContext()); button.classic(true); button.appearance(key.action!=ChordLayout.Action.TEXT,true,false);
             button.fontStyle(true,key.action==ChordLayout.Action.TEXT?21:17,true);
             button.setOnClickListener(view -> {
                 if(gesture.active() || ordinary.size()>0) return;
@@ -194,10 +203,10 @@ final class ChordSurface extends ViewGroup {
     @Override protected void onMeasure(int widthSpec,int heightSpec) {
         int width=MeasureSpec.getSize(widthSpec); float density=density();
         float logicalWidth=Math.max(1,width/density);
-        int height=Math.round(ChordLayout.height(logicalWidth,split)*density);
+        int height=Math.round(ChordLayout.height(logicalWidth,split,profile)*density);
         setMeasuredDimension(width,resolveSize(height,heightSpec));
         verticalScale=height<=0?0:Math.min(1,getMeasuredHeight()/(float)height);
-        frames=ChordLayout.keys(logicalWidth,split);
+        frames=ChordLayout.keys(logicalWidth,split,profile);
         for(int i=0;i<frames.size();i++) {
             ChordLayout.Key key=frames.get(i);
             int w=Math.round((key.x+key.width)*density)-Math.round(key.x*density);

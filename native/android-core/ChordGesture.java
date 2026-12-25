@@ -37,7 +37,9 @@ public final class ChordGesture {
     private int cachedAvailable;
     private ChordProfile.Resolution cachedResolution;
     private Preview cachedPreview;
-    public ChordGesture(ChordProfile profile) { this.profile=profile; }
+    /** Directional shortcuts belong to the built-in map alone. */
+    private final String[][] slides;
+    public ChordGesture(ChordProfile profile) { this.profile=profile; slides=profile.id.equals(ChordProfile.BUILT_IN)?SLIDES:new String[0][]; }
     public boolean active() { return !down.isEmpty(); }
     public boolean cancelled() { return cancelled; }
     /** Changes only when contact origins, endpoints, releases, cancellation or slide direction change. */
@@ -76,7 +78,7 @@ public final class ChordGesture {
         int available=0;
         if(contacts.size()==1) {
             Contact contact=contactList[0];
-            if(!contact.released) for(String[] path:SLIDES) if(path[0].charAt(0)==contact.start) available|=ChordProfile.mask(path[0]);
+            if(!contact.released) for(String[] path:slides) if(path[0].charAt(0)==contact.start) available|=ChordProfile.mask(path[0]);
         }
         for(int keys:profile.combinations) {
             boolean valid=true;
@@ -105,7 +107,7 @@ public final class ChordGesture {
         if(contacts.size()==1 && key!=null) {
             if(key==contact.start) { if(slide!=null) { slide=null; revision++; } }
             else {
-                for(String[] route:SLIDES) if(route[0].charAt(0)==contact.start && route[0].charAt(route[0].length()-1)==key) {
+                for(String[] route:slides) if(route[0].charAt(0)==contact.start && route[0].charAt(route[0].length()-1)==key) {
                     if(slide!=route) { slide=route; revision++; } return;
                 }
                 if(slide!=null) return;

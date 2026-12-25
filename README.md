@@ -15,7 +15,7 @@ RIMES 的中文输入能力基于 [Rime 输入法引擎（librime）](https://gi
 
 ## 当前状态
 
-当前发布目标为 1.1.6，与 XSIME 本体一同收敛原生适配和插件内容。正式包、版本目录及校验值以 [Releases](https://github.com/scholay-xsime/xsime-plugins/releases) 为准；CI 候选产物通过检查后再公开发布，已发布的版本文件保持不变。
+当前发布目标为 1.2.0，与 XSIME 本体一同收敛原生适配和插件内容。正式包、版本目录及校验值以 [Releases](https://github.com/scholay-xsime/xsime-plugins/releases) 为准；CI 候选产物通过检查后再公开发布，已发布的版本文件保持不变。
 
 原生适配在本体构建时固定版本导入，随宿主签名；运行时下载包提供宿主解释的处理内容。完整约定见 [插件协议](SPECIFICATION.md)。
 
@@ -46,4 +46,4 @@ python3 scripts/packages.py
 
 我们欢迎复用、改进与再创作，并倡议衍生版本注明 Rime、RIMES、所使用的官方插件和修改者之间的实际关系。具体展示位置与推荐文案属于倡议，不增加 Apache-2.0 之外的许可条件。
 
-Official free and open-source plugins for the RIMES architecture, maintained by [学术海](https://pm.scholay.com). The current release target is 1.1.6 alongside XSIME; verified production packages are published in Releases, separately from CI candidates. Original repository material is licensed under Apache-2.0, with third-party terms preserved where applicable.
+Official free and open-source plugins for the RIMES architecture, maintained by [学术海](https://pm.scholay.com). The current release target is 1.2.0 alongside XSIME; verified production packages are published in Releases, separately from CI candidates. Original repository material is licensed under Apache-2.0, with third-party terms preserved where applicable.

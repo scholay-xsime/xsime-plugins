@@ -75,7 +75,7 @@ final class BufferPluginPanel extends ScrollView {
         directions.setVisibility("translate".equals(pluginID)?VISIBLE:GONE);
         for(int i=0;i<directionButtons.length;i++) { directionButtons[i].theme(theme); directionButtons[i].setSelected(DIRECTION_IDS[i].equals(direction)); }
         {
-            OpenAiSettings.Snapshot profile=new OpenAiSettings(getContext()).snapshot();
+            OpenAiSettings.Snapshot profile=new OpenAiSettings(getContext()).snapshot().forPlugin(pluginID);
             AssistantSettings.Preset preset=new AssistantSettings(getContext()).snapshot().preset(pluginID);
             String name=preset==null?pluginName(pluginID):preset.name;
             notice.setText(name==null?"普通缓冲区保留本次输入，确认发送后才进入输入框。"

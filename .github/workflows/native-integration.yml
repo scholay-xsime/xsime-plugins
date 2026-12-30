@@ -38,7 +38,7 @@ jobs:
         with:
           repository: scholay-xsime/xsime
           # Keep each native integration pinned to a compatible host.
-          ref: 6f92acf75aae273c3ff1bcb4a08e39b8ebd3f1ee
+          ref: d8d775c46a975a1e808ae2cf503151bc9a810a5f
           path: host
           persist-credentials: false
 
